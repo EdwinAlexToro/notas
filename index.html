@@ -106,7 +106,8 @@ button{background:#262624;color:var(--text-primary);touch-action:manipulation}
 #nxt{flex:none;min-height:38px;padding:6px 12px;border-radius:var(--radius);border:2px solid var(--text-primary);font-size:14px;font-weight:500}
 #nxt[hidden]{display:none}
 #ans{display:grid;gap:6px}
-#ans button{min-width:0!important;min-height:46px;padding:6px 1px!important}
+#ans button{min-width:0!important;min-height:58px;padding:6px 1px!important}
+#ans .nl{display:inline-block;transform:rotate(90deg);white-space:nowrap;pointer-events:none}
 
 </style></head><body><svg style="position:absolute;width:0;height:0" aria-hidden="true">
     <defs>
@@ -156,7 +157,7 @@ if(mode==='quiz'){
  else if(cur.ok)msg.textContent='¡Correcto! Es '+cur.name+'.';
  else msg.textContent='No exactamente. Es '+cur.name+'.';
  var al=allowed();ans.style.gridTemplateColumns='repeat('+(al.length===7?7:al.length===5?5:6)+',1fr)';
- al.forEach(function(pc){var b=document.createElement('button'),blk=ALTS.indexOf(pc)>=0;b.textContent=al.length===7?SN[pc]:BN[pc];
+ al.forEach(function(pc){var b=document.createElement('button'),blk=ALTS.indexOf(pc)>=0;var lbl=document.createElement('span');lbl.className='nl';lbl.textContent=al.length===7?SN[pc]:BN[pc];b.appendChild(lbl);
   b.style.cssText='font-size:'+(al.length===7?'16':'13')+'px;font-weight:500;border-radius:var(--radius);cursor:pointer;border:0.5px solid #888;background:'+(blk?'#2C2C2A':'#F5F4EE')+';color:'+(blk?'#FFFFFF':'#2C2C2A');
   if(answered){var m=base[cur[0]]+cur[1];if(pc===m%12){b.style.background='#3B8F3B';b.style.color='#fff';}else if(pc===cur.pick&&!cur.ok){b.style.background='#D93F5B';b.style.color='#fff';}}
   b.onclick=function(){answer(pc);};ans.appendChild(b);});
