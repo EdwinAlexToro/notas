@@ -1,5 +1,5 @@
 // Con internet carga la versión nueva; sin internet usa la guardada.
-var CACHE='notas-v1';
+var CACHE='notas-v4';
 var ARCHIVOS=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(ARCHIVOS);}));self.skipWaiting();});
 self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim());});
